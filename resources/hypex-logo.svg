@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hypex">
+  <title>Hypex</title>
+  <defs>
+    <linearGradient id="hpx-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="hpx-glyph" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <filter id="hpx-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#hpx-bg)"/>
+
+  <!-- Subtle top-left highlight for depth -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#hpx-bg)" opacity="0.0"/>
+  <path d="M0 112 Q0 0 112 0 L400 0 Q512 0 512 112 L512 220 Q320 80 0 220 Z" fill="#ffffff" opacity="0.08"/>
+
+  <!-- Bold H with prompt chevron cut out -->
+  <g fill="url(#hpx-glyph)">
+    <!-- Left stroke of H -->
+    <rect x="112" y="112" width="58" height="288" rx="14"/>
+    <!-- Right stroke of H -->
+    <rect x="342" y="112" width="58" height="288" rx="14"/>
+    <!-- Crossbar with chevron notch -->
+    <path d="M170 228 L342 228 L342 284 L170 284 Z"/>
+  </g>
+
+  <!-- Chevron accent on top right, like a terminal prompt -->
+  <g stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95">
+    <path d="M242 240 L268 256 L242 272"/>
+  </g>
+</svg>
