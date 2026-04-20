@@ -1,0 +1,16 @@
+{
+	"name": "copilot-chat",
+	"displayName": "Copilot Chat (Disabled)",
+	"description": "Disabled in Hypex fork — see hypex-agent extension instead.",
+	"version": "0.0.0",
+	"publisher": "Hypex",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.117.0"
+	},
+	"activationEvents": [],
+	"contributes": {},
+	"main": "",
+	"private": true,
+	"enableProposedApi": false
+}

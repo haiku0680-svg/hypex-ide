@@ -1,0 +1,118 @@
+name: Hypex Release
+
+# Cuts a GitHub Release when a v1.0-beta.* / v1.* / v*.*.* tag is pushed.
+# Builds the Win32 x64 archive, computes SHA256, uploads as a release asset,
+# and embeds the checksum in the release body so install.ps1 can verify it.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'v*.*-beta*'
+      - 'v*.*-rc*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to (re)release (e.g. v1.0-beta.22)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      npm_config_arch: x64
+      CHILD_CONCURRENCY: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Resolve tag
+        id: tag
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            echo "tag=${{ inputs.tag }}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Compile extensions
+        run: npm run gulp compile-extensions-build
+
+      - name: Build Hypex (Win32 x64)
+        run: npm run gulp vscode-win32-x64
+
+      - name: Package zip
+        id: pkg
+        shell: pwsh
+        run: |
+          $tag = '${{ steps.tag.outputs.tag }}'
+          $src = Resolve-Path "$PWD\..\VSCode-win32-x64"
+          $out = "hypex-win32-x64.zip"
+          Compress-Archive -Path "$src\*" -DestinationPath $out -Force
+          $sha = (Get-FileHash -Algorithm SHA256 $out).Hash.ToLower()
+          "asset=$out" >> $env:GITHUB_OUTPUT
+          "sha256=$sha" >> $env:GITHUB_OUTPUT
+          "tag=$tag"   >> $env:GITHUB_OUTPUT
+
+      - name: Write release body with checksum
+        id: body
+        shell: bash
+        run: |
+          TAG="${{ steps.pkg.outputs.tag }}"
+          SHA="${{ steps.pkg.outputs.sha256 }}"
+          ASSET="${{ steps.pkg.outputs.asset }}"
+          cat > release-body.md <<EOF
+          # Hypex $TAG
+
+          Agentic IDE — Code OSS fork + BYOK multi-provider agent.
+
+          ## Install (Windows)
+
+          \`\`\`powershell
+          irm https://hypex.pages.dev/install.ps1 | iex
+          \`\`\`
+
+          Or download **$ASSET** below and unzip anywhere. Launch \`Hypex.exe\`.
+
+          ## SHA256 checksums
+
+          Verify the download against:
+
+          \`\`\`
+          $ASSET  $SHA
+          \`\`\`
+
+          ## Docs
+
+          - https://hypex.pages.dev/docs
+          - https://hypex.pages.dev/docs/quickstart
+          - https://hypex.pages.dev/pricing
+
+          ## Changelog
+
+          See [RELEASE_NOTES_v1.0-beta.md](https://github.com/${{ github.repository }}/blob/main/RELEASE_NOTES_v1.0-beta.md) for the full tag-by-tag log.
+          EOF
+
+      - name: Create / update release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag }}
+          name: Hypex ${{ steps.pkg.outputs.tag }}
+          body_path: release-body.md
+          files: ${{ steps.pkg.outputs.asset }}
+          prerelease: ${{ contains(steps.pkg.outputs.tag, '-beta') || contains(steps.pkg.outputs.tag, '-rc') }}
+          fail_on_unmatched_files: true
