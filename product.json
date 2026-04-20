@@ -1,0 +1,241 @@
+{
+	"nameShort": "Hypex",
+	"nameLong": "Hypex",
+	"applicationName": "hypex",
+	"dataFolderName": ".hypex",
+	"win32MutexName": "hypex",
+	"licenseName": "MIT",
+	"licenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+	"serverLicenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+	"serverGreeting": [],
+	"serverLicense": [],
+	"serverLicensePrompt": "",
+	"serverApplicationName": "hypex-server",
+	"serverDataFolderName": ".hypex-server",
+	"tunnelApplicationName": "hypex-tunnel",
+	"win32DirName": "Hypex",
+	"win32NameVersion": "Hypex",
+	"win32RegValueName": "Hypex",
+	"win32x64AppId": "{{F3018274-E15A-4DD0-8714-08AE5F3594B1}",
+	"win32arm64AppId": "{{CE7EC342-0BEF-41B6-BF18-8B8949E9479F}",
+	"win32x64UserAppId": "{{8645D63D-483C-480A-9598-98545A3DD811}",
+	"win32arm64UserAppId": "{{0AB42E4A-DA7E-4D9E-8312-9602467D2911}",
+	"win32AppUserModelId": "Hypex.Hypex",
+	"win32ShellNameShort": "H&ypex",
+	"win32TunnelServiceMutex": "hypex-tunnelservice",
+	"win32TunnelMutex": "hypex-tunnel",
+	"darwinBundleIdentifier": "dev.hypex.Hypex",
+	"darwinProfileUUID": "DD72A0F7-CB06-45DE-9EA5-F14CC510A0EC",
+	"darwinProfilePayloadUUID": "733FB15C-CBFA-49BD-AD77-DC9FB9B9549B",
+	"linuxIconName": "hypex",
+	"licenseFileName": "LICENSE.txt",
+	"reportIssueUrl": "https://github.com/haiku0680-svg/hypex-ide/issues/new",
+	"documentationUrl": "https://hypex.pages.dev/",
+	"serverDocumentationUrl": "https://hypex.pages.dev/",
+	"releaseNotesUrl": "https://github.com/haiku0680-svg/hypex-ide/releases",
+	"keyboardShortcutsUrlLinux": "https://hypex.pages.dev/#features",
+	"keyboardShortcutsUrlMac": "https://hypex.pages.dev/#features",
+	"keyboardShortcutsUrlWin": "https://hypex.pages.dev/#features",
+	"introductoryVideosUrl": "https://hypex.pages.dev/",
+	"tipsAndTricksUrl": "https://hypex.pages.dev/",
+	"newsletterSignupUrl": "https://hypex.pages.dev/#waitlist",
+	"youTubeUrl": "https://hypex.pages.dev/",
+	"requestFeatureUrl": "https://github.com/haiku0680-svg/hypex-ide/issues/new",
+	"sendASmile": {
+		"reportIssueUrl": "https://github.com/haiku0680-svg/hypex-ide/issues/new",
+		"requestFeatureUrl": "https://github.com/haiku0680-svg/hypex-ide/issues/new"
+	},
+	"nodejsRepository": "https://nodejs.org",
+	"urlProtocol": "hypex",
+	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
+	"_comment_defaultChatAgent": "Hypex: the built-in copilot-chat extension is neutralised (see extensions/copilot/package.json) and hypex-agent is the real chat. The block below is a stub kept solely to satisfy assertDefined checks scattered across welcomeOnboarding / chatSetup / chatEntitlement. All URLs/settings here are inert and never reached at runtime because the extension never activates.",
+	"defaultChatAgent": {
+		"extensionId": "hypex.agent",
+		"chatExtensionId": "hypex.agent",
+		"chatExtensionOutputId": "hypex.agent.log",
+		"chatExtensionOutputExtensionStateCommand": "hypex.agent.debug.extensionState",
+		"documentationUrl": "https://hypex.pages.dev/docs",
+		"termsStatementUrl": "https://hypex.pages.dev/terms",
+		"privacyStatementUrl": "https://hypex.pages.dev/privacy",
+		"skusDocumentationUrl": "https://hypex.pages.dev/plans",
+		"publicCodeMatchesUrl": "https://hypex.pages.dev/public-code",
+		"manageSettingsUrl": "https://hypex.pages.dev/settings",
+		"managePlanUrl": "https://hypex.pages.dev/plan",
+		"manageOverageUrl": "https://hypex.pages.dev/overage",
+		"upgradePlanUrl": "https://hypex.pages.dev/upgrade",
+		"signUpUrl": "https://hypex.pages.dev/signup",
+		"provider": {
+			"default": {
+				"id": "hypex",
+				"name": "Hypex"
+			},
+			"enterprise": {
+				"id": "hypex-enterprise",
+				"name": "Hypex Enterprise"
+			},
+			"google": {
+				"id": "google",
+				"name": "Google"
+			},
+			"apple": {
+				"id": "apple",
+				"name": "Apple"
+			}
+		},
+		"providerExtensionId": "hypex.agent",
+		"providerUriSetting": "hypex.agent.providerUri",
+		"providerScopes": [
+			[]
+		],
+		"entitlementUrl": "",
+		"entitlementSignupLimitedUrl": "",
+		"chatQuotaExceededContext": "hypex.agent.chat.quotaExceeded",
+		"completionsQuotaExceededContext": "hypex.agent.completions.quotaExceeded",
+		"walkthroughCommand": "hypex.agent.open.walkthrough",
+		"completionsMenuCommand": "hypex.agent.toggleStatusMenu",
+		"completionsRefreshTokenCommand": "hypex.agent.signIn",
+		"chatRefreshTokenCommand": "hypex.agent.refreshToken",
+		"generateCommitMessageCommand": "hypex.agent.git.generateCommitMessage",
+		"resolveMergeConflictsCommand": "hypex.agent.git.resolveMergeConflicts",
+		"completionsAdvancedSetting": "hypex.agent.advanced",
+		"completionsEnablementSetting": "hypex.agent.enable",
+		"nextEditSuggestionsSetting": "hypex.agent.nextEditSuggestions.enabled",
+		"tokenEntitlementUrl": "",
+		"mcpRegistryDataUrl": ""
+	},
+	"builtInExtensions": [
+		{
+			"name": "ms-vscode.js-debug-companion",
+			"version": "1.1.3",
+			"sha256": "7380a890787452f14b2db7835dfa94de538caf358ebc263f9d46dd68ac52de93",
+			"repo": "https://github.com/microsoft/vscode-js-debug-companion",
+			"metadata": {
+				"id": "99cb0b7f-7354-4278-b8da-6cc79972169d",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		},
+		{
+			"name": "ms-vscode.js-debug",
+			"version": "1.112.0",
+			"sha256": "c24322931434940938f8cf76ebc3dac1e95a5539b9625b165b6672d7f7eafea8",
+			"repo": "https://github.com/microsoft/vscode-js-debug",
+			"metadata": {
+				"id": "25629058-ddac-4e17-abba-74678e126c5d",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		},
+		{
+			"name": "ms-vscode.vscode-js-profile-table",
+			"version": "1.0.10",
+			"sha256": "7361748ddf9fd09d8a2ed1f2a2d7376a2cf9aae708692820b799708385c38e08",
+			"repo": "https://github.com/microsoft/vscode-js-profile-visualizer",
+			"metadata": {
+				"id": "7e52b41b-71ad-457b-ab7e-0620f1fc4feb",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		}
+	],
+	"extensionsGallery": {
+		"serviceUrl": "https://open-vsx.org/vscode/gallery",
+		"itemUrl": "https://open-vsx.org/vscode/item",
+		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
+		"controlUrl": "",
+		"recommendationsUrl": "",
+		"nlsBaseUrl": "",
+		"publisherUrl": ""
+	},
+	"onboardingKeymaps": [
+		{
+			"id": "vscode",
+			"label": "VS Code",
+			"description": "Default keyboard mapping"
+		},
+		{
+			"id": "sublime",
+			"label": "Sublime Text",
+			"extensionId": "ms-vscode.sublime-keybindings",
+			"description": "Keyboard mapping from Sublime Text"
+		},
+		{
+			"id": "intellij",
+			"label": "IntelliJ / JetBrains",
+			"extensionId": "k--kato.intellij-idea-keybindings",
+			"description": "Keyboard mapping from IntelliJ IDEA"
+		},
+		{
+			"id": "vim",
+			"label": "Vim",
+			"extensionId": "vscodevim.vim",
+			"description": "Vim modal editing"
+		},
+		{
+			"id": "eclipse",
+			"label": "Eclipse",
+			"extensionId": "alphabotsec.vscode-eclipse-keybindings",
+			"description": "Keyboard mapping from Eclipse"
+		},
+		{
+			"id": "notepadpp",
+			"label": "Notepad++",
+			"extensionId": "ms-vscode.notepadplusplus-keybindings",
+			"description": "Keyboard mapping from Notepad++"
+		}
+	],
+	"onboardingThemes": [
+		{
+			"id": "dark-2026",
+			"label": "Dark 2026",
+			"themeId": "Dark 2026",
+			"type": "dark"
+		},
+		{
+			"id": "hc-dark",
+			"label": "Dark High Contrast",
+			"themeId": "Default High Contrast",
+			"type": "hcDark"
+		},
+		{
+			"id": "solarized-dark",
+			"label": "Solarized Dark",
+			"themeId": "Solarized Dark",
+			"type": "dark"
+		},
+		{
+			"id": "light-2026",
+			"label": "Light 2026",
+			"themeId": "Light 2026",
+			"type": "light"
+		},
+		{
+			"id": "hc-light",
+			"label": "Light High Contrast",
+			"themeId": "Default High Contrast Light",
+			"type": "hcLight"
+		},
+		{
+			"id": "solarized-light",
+			"label": "Solarized Light",
+			"themeId": "Solarized Light",
+			"type": "light"
+		}
+	],
+	"builtInExtensionsEnabledWithAutoUpdates": []
+}
