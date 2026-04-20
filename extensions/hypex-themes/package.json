@@ -1,0 +1,34 @@
+{
+	"name": "hypex-themes",
+	"displayName": "Hypex Themes",
+	"description": "Curated dark color themes that match the Hypex teal/slate aesthetic.",
+	"version": "0.0.1",
+	"publisher": "hypex",
+	"license": "MIT",
+	"private": true,
+	"engines": {
+		"vscode": "^1.95.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"label": "Hypex Teal Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/hypex-teal-dark.json"
+			},
+			{
+				"label": "Hypex Cyan Mid",
+				"uiTheme": "vs-dark",
+				"path": "./themes/hypex-cyan-mid.json"
+			},
+			{
+				"label": "Hypex Slate Deep",
+				"uiTheme": "vs-dark",
+				"path": "./themes/hypex-slate-deep.json"
+			}
+		]
+	}
+}
