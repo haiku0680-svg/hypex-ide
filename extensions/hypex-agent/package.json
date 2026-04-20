@@ -1,0 +1,1570 @@
+{
+	"name": "hypex-agent",
+	"displayName": "Hypex Agent",
+	"description": "Built-in AI agent for Hypex. Multi-provider BYOK (Claude, GPT, Qwen, DeepSeek, Ollama).",
+	"version": "0.0.1",
+	"publisher": "hypex",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.95.0"
+	},
+	"enabledApiProposals": [],
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [
+		"onView:hypex-agent.chat",
+		"onView:hypex-agent.checkpoints",
+		"onCommand:hypex-agent.focus",
+		"onCommand:hypex-agent.inlineEdit",
+		"onCommand:hypex-agent.setApiKey",
+		"onCommand:hypex-agent.selectProvider",
+		"onCommand:hypex-agent.toggleGhost",
+		"onCommand:hypex-agent.importClaudeCode",
+		"onCommand:hypex-agent.autoFix",
+		"onCommand:hypex-agent.checkpoint.create",
+		"onCommand:hypex-agent.checkpoint.rewindLast",
+		"onCommand:hypex-agent.checkpoint.openTimeline",
+		"onCommand:hypex-agent.selectOllamaModel",
+		"onCommand:hypex-agent.hardwareDiag",
+		"onCommand:hypex-agent.account.signIn",
+		"onCommand:hypex-agent.account.signOut",
+		"onCommand:hypex-agent.account.show",
+		"onCommand:hypex-agent.account.refresh",
+		"onUri",
+		"onCommand:hypex-agent.showPerfMetrics",
+		"onCommand:hypex-agent.terminal.explainLast",
+		"onCommand:hypex-agent.terminal.suggestCommand",
+		"onCommand:hypex-agent.steering.create",
+		"onCommand:hypex-agent.memory.view",
+		"onCommand:hypex-agent.memory.clear",
+		"onCommand:hypex-agent.mcp.reload",
+		"onCommand:hypex-agent.mcp.showLogs",
+		"onCommand:hypex-agent.mcp.editConfig",
+		"onCommand:hypex-agent.mcp.marketplace",
+		"onCommand:hypex-agent.mcp.install",
+		"onCommand:hypex-agent.mcp.uninstall",
+		"onCommand:hypex-agent.chat.slashHelp",
+		"onCommand:hypex-agent.chat.savePrompt",
+		"onCommand:hypex-agent.session.new",
+		"onCommand:hypex-agent.session.list",
+		"onCommand:hypex-agent.session.rename",
+		"onCommand:hypex-agent.session.delete",
+		"onCommand:hypex-agent.session.export",
+		"onCommand:hypex-agent.session.exportCurrent",
+		"onCommand:hypex-agent.session.exportAll",
+		"onCommand:hypex-agent.session.import",
+		"onCommand:hypex-agent.shortcuts.show",
+		"onView:hypex-agent.mcp",
+		"onView:hypex-agent.specs",
+		"onCommand:hypex-agent.spec.new",
+		"onCommand:hypex-agent.spec.open",
+		"onCommand:hypex-agent.spec.implementTask",
+		"onCommand:hypex-agent.welcome.show",
+		"onCommand:hypex-agent.manifesto.show",
+		"onCommand:hypex-agent.quickstart",
+		"onCommand:hypex-agent.settings.open",
+		"onCommand:hypex-agent.docs.open",
+		"onCommand:hypex-agent.featured.open",
+		"onCommand:hypex-agent.hooks.create",
+		"onCommand:hypex-agent.hooks.list",
+		"onCommand:hypex-agent.hooks.logs",
+		"onCommand:hypex-agent.hooks.pauseAll",
+		"onCommand:hypex-agent.pins.add",
+		"onCommand:hypex-agent.pins.addFile",
+		"onCommand:hypex-agent.pins.list",
+		"onCommand:hypex-agent.pins.clear",
+		"onCommand:hypex-agent.api.open",
+		"onCommand:hypex-agent.api.new",
+		"onCommand:hypex-agent.api.runFromFile",
+		"onCommand:hypex-agent.preview.toggle",
+		"onCommand:hypex-agent.preview.refresh",
+		"onView:hypex-agent.devservers",
+		"onCommand:hypex-agent.devservers.refresh",
+		"onCommand:hypex-agent.devservers.start",
+		"onCommand:hypex-agent.devservers.stop",
+		"onCommand:hypex-agent.devservers.restart",
+		"onCommand:hypex-agent.devservers.stopAll",
+		"onCommand:hypex-agent.devservers.openInBrowser",
+		"onCommand:hypex-agent.devservers.viewLogs",
+		"onCommand:hypex-agent.graphical.detect",
+		"onCommand:hypex-agent.graphical.launch",
+		"onCommand:hypex-agent.graphical.openInEditor",
+		"onCommand:hypex-agent.remote.connectSSH",
+		"onCommand:hypex-agent.remote.listHosts",
+		"onCommand:hypex-agent.remote.addHost",
+		"onCommand:hypex-agent.skills.list",
+		"onCommand:hypex-agent.skills.create",
+		"onCommand:hypex-agent.skills.reload",
+		"onCommand:hypex-agent.skills.delete",
+		"onCommand:hypex-agent.profile.select",
+		"onCommand:hypex-agent.profile.toggleAuto",
+		"onView:hypex-agent.skills",
+		"onView:hypex-agent.discoverability",
+		"onCommand:hypex-agent.help.browseCommands",
+		"onStartupFinished"
+	],
+	"main": "./out/extension.js",
+	"capabilities": {
+		"virtualWorkspaces": true,
+		"untrustedWorkspaces": {
+			"supported": true
+		}
+	},
+	"contributes": {
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "hypex-agent",
+					"title": "Hypex Agent",
+					"icon": "media/activity-icon.svg"
+				}
+			]
+		},
+		"themes": [
+			{
+				"label": "Hypex Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/hypex-dark.json"
+			}
+		],
+		"views": {
+			"hypex-agent": [
+				{
+					"type": "webview",
+					"id": "hypex-agent.chat",
+					"name": "Chat",
+					"contextualTitle": "Hypex Agent"
+				},
+				{
+					"type": "webview",
+					"id": "hypex-agent.checkpoints",
+					"name": "Timeline",
+					"contextualTitle": "Hypex Checkpoints"
+				},
+				{
+					"type": "tree",
+					"id": "hypex-agent.mcp",
+					"name": "MCP Servers",
+					"contextualTitle": "Hypex MCP"
+				},
+				{
+					"type": "webview",
+					"id": "hypex-agent.specs",
+					"name": "Specs",
+					"contextualTitle": "Hypex Specs"
+				},
+				{
+					"type": "tree",
+					"id": "hypex-agent.devservers",
+					"name": "Dev Servers",
+					"contextualTitle": "Hypex Dev Servers"
+				},
+				{
+					"type": "tree",
+					"id": "hypex-agent.skills",
+					"name": "Skills",
+					"contextualTitle": "Hypex Skills"
+				},
+				{
+					"type": "tree",
+					"id": "hypex-agent.discoverability",
+					"name": "What Can Hypex Do?",
+					"contextualTitle": "Hypex Discoverability",
+					"visibility": "collapsed"
+				}
+			]
+		},
+		"commands": [
+			{
+				"command": "hypex-agent.toggleFullAutoMode",
+				"title": "Toggle Full Auto Mode (skip all tool approvals)",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.togglePlanMode",
+				"title": "Toggle Plan Mode (plan before executing)",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.cycleRunMode",
+				"title": "Cycle Run Mode (Approve / Auto / Plan)",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.desktop.toggle",
+				"title": "Toggle Desktop Control (mouse + keyboard)",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.desktop.panicStop",
+				"title": "Desktop Control: Panic-stop",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.focus",
+				"title": "\uD83D\uDCAC Focus Agent Chat",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.screenshot.activeFile",
+				"title": "\uD83D\uDD0D Screenshot Active File (Stylish)",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.screenshot.annotate",
+				"title": "\uD83D\uDD0D Screenshot Active File with Annotations",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.inlineEdit",
+				"title": "\u2728 Inline Edit on Selection",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.setApiKey",
+				"title": "\u2699 Set Provider API Key",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.selectProvider",
+				"title": "\u2699 Select Model Provider",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.toggleGhost",
+				"title": "\u2699 Toggle Ghost Assistant (inline completions)",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.importClaudeCode",
+				"title": "\u2699 Import Claude Code Session",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.autoFix",
+				"title": "\u2728 Auto-fix Scan (Micro-bugs)",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.checkpoint.create",
+				"title": "\u23EA Create Checkpoint Manually",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.checkpoint.rewindLast",
+				"title": "\u23EA Rewind to Last Checkpoint",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.checkpoint.openTimeline",
+				"title": "\u23EA Show Checkpoint Timeline",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.selectOllamaModel",
+				"title": "\u2699 Select Local Ollama Model",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.hardwareDiag",
+				"title": "\uD83D\uDD0D Diagnose Hardware & Recommend Local Model",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.account.signIn",
+				"title": "\uD83D\uDC64 Sign in to your account",
+				"category": "Hypex Account"
+			},
+			{
+				"command": "hypex-agent.account.signOut",
+				"title": "\uD83D\uDC64 Sign out",
+				"category": "Hypex Account"
+			},
+			{
+				"command": "hypex-agent.account.show",
+				"title": "\uD83D\uDC64 Open account page",
+				"category": "Hypex Account"
+			},
+			{
+				"command": "hypex-agent.account.refresh",
+				"title": "\uD83D\uDC64 Refresh account info",
+				"category": "Hypex Account"
+			},
+			{
+				"command": "hypex-agent.showPerfMetrics",
+				"title": "\u2699 Show Performance Metrics",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.terminal.explainLast",
+				"title": "\u26A1 Explain Last Failed Terminal Command",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.terminal.suggestCommand",
+				"title": "\u26A1 Suggest Terminal Command from Description",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.git.commitMessage",
+				"title": "\uD83C\uDF3F Generate Commit Message",
+				"category": "Hypex Git",
+				"icon": "$(sparkle)"
+			},
+			{
+				"command": "hypex-agent.git.prDescription",
+				"title": "\uD83C\uDF3F Generate PR Description",
+				"category": "Hypex Git"
+			},
+			{
+				"command": "hypex-agent.git.branchName",
+				"title": "\uD83C\uDF3F Generate Branch Name",
+				"category": "Hypex Git"
+			},
+			{
+				"command": "hypex-agent.git.explainDiff",
+				"title": "\uD83C\uDF3F Explain Current Diff",
+				"category": "Hypex Git"
+			},
+			{
+				"command": "hypex-agent.generateTests",
+				"title": "\u2728 Generate Tests",
+				"category": "Hypex",
+				"icon": "$(beaker)"
+			},
+			{
+				"command": "hypex-agent.toggleHover",
+				"title": "\u2728 Toggle AI Hover Explain",
+				"category": "Hypex"
+			},
+			{
+				"command": "hypex-agent.steering.create",
+				"title": "\u2728 Create Steering File",
+				"category": "Hypex Context"
+			},
+			{
+				"command": "hypex-agent.memory.view",
+				"title": "\u2728 View Project Memory",
+				"category": "Hypex Context"
+			},
+			{
+				"command": "hypex-agent.memory.clear",
+				"title": "\u2728 Clear Project Memory",
+				"category": "Hypex Context"
+			},
+			{
+				"command": "hypex-agent.mcp.reload",
+				"title": "\uD83D\uDD0C Reload MCP Servers",
+				"category": "Hypex MCP",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "hypex-agent.mcp.showLogs",
+				"title": "\uD83D\uDD0C Show MCP Logs",
+				"category": "Hypex MCP",
+				"icon": "$(output)"
+			},
+			{
+				"command": "hypex-agent.mcp.editConfig",
+				"title": "\uD83D\uDD0C Edit MCP Config (.hypex/mcp.json)",
+				"category": "Hypex MCP",
+				"icon": "$(gear)"
+			},
+			{
+				"command": "hypex-agent.mcp.marketplace",
+				"title": "\uD83D\uDD0C Open MCP Marketplace",
+				"category": "Hypex MCP",
+				"icon": "$(extensions)"
+			},
+			{
+				"command": "hypex-agent.mcp.install",
+				"title": "\uD83D\uDD0C Install MCP Server\u2026",
+				"category": "Hypex MCP",
+				"icon": "$(add)"
+			},
+			{
+				"command": "hypex-agent.mcp.uninstall",
+				"title": "\uD83D\uDD0C Uninstall MCP Server\u2026",
+				"category": "Hypex MCP",
+				"icon": "$(trash)"
+			},
+			{
+				"command": "hypex-agent.chat.slashHelp",
+				"title": "\uD83D\uDCAC Slash Commands: Show All",
+				"category": "Hypex Chat",
+				"icon": "$(list-unordered)"
+			},
+			{
+				"command": "hypex-agent.chat.savePrompt",
+				"title": "\uD83D\uDCAC Save Current Chat as Prompt",
+				"category": "Hypex Chat",
+				"icon": "$(save)"
+			},
+			{
+				"command": "hypex-agent.session.new",
+				"title": "\uD83D\uDCAC New Chat Session",
+				"category": "Hypex Chat",
+				"icon": "$(add)"
+			},
+			{
+				"command": "hypex-agent.session.list",
+				"title": "\uD83D\uDCAC Switch Chat Session",
+				"category": "Hypex Chat",
+				"icon": "$(list-selection)"
+			},
+			{
+				"command": "hypex-agent.session.rename",
+				"title": "\uD83D\uDCAC Rename Current Chat Session",
+				"category": "Hypex Chat",
+				"icon": "$(edit)"
+			},
+			{
+				"command": "hypex-agent.session.delete",
+				"title": "\uD83D\uDCAC Delete Current Chat Session",
+				"category": "Hypex Chat",
+				"icon": "$(trash)"
+			},
+			{
+				"command": "hypex-agent.session.export",
+				"title": "\uD83D\uDCAC Export Current Chat Session as Markdown",
+				"category": "Hypex Chat",
+				"icon": "$(export)"
+			},
+			{
+				"command": "hypex-agent.session.exportCurrent",
+				"title": "\uD83D\uDCAC Export Current Chat Session",
+				"category": "Hypex Chat",
+				"icon": "$(export)"
+			},
+			{
+				"command": "hypex-agent.session.exportAll",
+				"title": "\uD83D\uDCAC Export All Chat Sessions",
+				"category": "Hypex Chat",
+				"icon": "$(cloud-upload)"
+			},
+			{
+				"command": "hypex-agent.session.import",
+				"title": "\uD83D\uDCAC Import Chat Sessions",
+				"category": "Hypex Chat",
+				"icon": "$(cloud-download)"
+			},
+			{
+				"command": "hypex-agent.shortcuts.show",
+				"title": "\u2699 Show Keyboard Shortcuts",
+				"category": "Hypex",
+				"icon": "$(keyboard)"
+			},
+			{
+				"command": "hypex-agent.costs.show",
+				"title": "\u2699 Show Cost Report",
+				"category": "Hypex",
+				"icon": "$(credit-card)"
+			},
+			{
+				"command": "hypex-agent.costs.reset",
+				"title": "\u2699 Reset Cost Tracking Data",
+				"category": "Hypex",
+				"icon": "$(trash)"
+			},
+			{
+				"command": "hypex-agent.spec.new",
+				"title": "\u2728 New Spec (Requirements \u2192 Design \u2192 Tasks)",
+				"category": "Hypex Spec",
+				"icon": "$(add)"
+			},
+			{
+				"command": "hypex-agent.spec.open",
+				"title": "\u2728 Open Existing Spec",
+				"category": "Hypex Spec",
+				"icon": "$(folder-opened)"
+			},
+			{
+				"command": "hypex-agent.spec.implementTask",
+				"title": "\u2728 Implement Spec Task",
+				"category": "Hypex Spec",
+				"icon": "$(play)"
+			},
+			{
+				"command": "hypex-agent.welcome.show",
+				"title": "\u2699 Show Welcome Panel",
+				"category": "Hypex",
+				"icon": "$(sparkle)"
+			},
+				{
+					"command": "hypex-agent.manifesto.show",
+					"title": "\u2699 Show Manifesto",
+					"category": "Hypex",
+					"icon": "$(info)"
+				},
+			{
+				"command": "hypex-agent.quickstart",
+				"title": "\u2699 Show Quickstart",
+				"category": "Hypex",
+				"icon": "$(rocket)"
+			},
+			{
+				"command": "hypex-agent.settings.open",
+				"title": "\u2699 Open Hypex Settings",
+				"category": "Hypex",
+				"icon": "$(settings-gear)"
+			},
+			{
+				"command": "hypex-agent.docs.open",
+				"title": "\u2699 Browse Docs",
+				"category": "Hypex",
+				"icon": "$(book)"
+			},
+			{
+				"command": "hypex-agent.featured.open",
+				"title": "\u2699 Browse Featured Extensions",
+				"category": "Hypex",
+				"icon": "$(extensions)"
+			},
+			{
+				"command": "hypex-agent.hooks.create",
+				"title": "\u2728 Create Agent Hook",
+				"category": "Hypex Hooks",
+				"icon": "$(add)"
+			},
+			{
+				"command": "hypex-agent.hooks.list",
+				"title": "\u2728 List / Toggle Agent Hooks",
+				"category": "Hypex Hooks",
+				"icon": "$(list-unordered)"
+			},
+			{
+				"command": "hypex-agent.hooks.logs",
+				"title": "\u2728 Show Agent Hooks Logs",
+				"category": "Hypex Hooks",
+				"icon": "$(output)"
+			},
+			{
+				"command": "hypex-agent.hooks.pauseAll",
+				"title": "\u2728 Pause / Resume All Agent Hooks",
+				"category": "Hypex Hooks",
+				"icon": "$(debug-pause)"
+			},
+			{
+				"command": "hypex-agent.pins.add",
+				"title": "\u2728 Pin to Agent Context",
+				"category": "Hypex Context",
+				"icon": "$(pin)"
+			},
+			{
+				"command": "hypex-agent.pins.addFile",
+				"title": "\u2728 Pin File to Agent Context",
+				"category": "Hypex Context",
+				"icon": "$(pin)"
+			},
+			{
+				"command": "hypex-agent.pins.list",
+				"title": "\u2728 List / Remove Pins",
+				"category": "Hypex Context",
+				"icon": "$(pin)"
+			},
+			{
+				"command": "hypex-agent.pins.clear",
+				"title": "\u2728 Clear All Pins",
+				"category": "Hypex Context",
+				"icon": "$(trash)"
+			},
+			{
+				"command": "hypex-agent.api.open",
+				"title": "\u26A1 Open API Tester",
+				"category": "Hypex API",
+				"icon": "$(plug)"
+			},
+			{
+				"command": "hypex-agent.api.new",
+				"title": "\u26A1 New API Request",
+				"category": "Hypex API",
+				"icon": "$(add)"
+			},
+			{
+				"command": "hypex-agent.api.runFromFile",
+				"title": "\u26A1 Run Saved API Request",
+				"category": "Hypex API",
+				"icon": "$(play)"
+			},
+			{
+				"command": "hypex-agent.preview.toggle",
+				"title": "\uD83D\uDD0D Toggle Live Preview Panel",
+				"category": "Hypex Preview",
+				"icon": "$(preview)"
+			},
+			{
+				"command": "hypex-agent.preview.refresh",
+				"title": "\uD83D\uDD0D Refresh Live Preview",
+				"category": "Hypex Preview",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "hypex-agent.artifact.preview",
+				"title": "\uD83D\uDD17 Preview Artifact",
+				"category": "Hypex Artifact",
+				"icon": "$(open-preview)"
+			},
+			{
+				"command": "hypex-agent.artifact.share",
+				"title": "\uD83D\uDD17 Share Artifact",
+				"category": "Hypex Artifact",
+				"icon": "$(link)"
+			},
+			{
+				"command": "hypex-agent.devservers.refresh",
+				"title": "\uD83D\uDE80 Rescan Dev Servers",
+				"category": "Hypex Dev Servers",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "hypex-agent.devservers.start",
+				"title": "\uD83D\uDE80 Start Dev Server",
+				"category": "Hypex Dev Servers",
+				"icon": "$(play)"
+			},
+			{
+				"command": "hypex-agent.devservers.stop",
+				"title": "\uD83D\uDE80 Stop Dev Server",
+				"category": "Hypex Dev Servers",
+				"icon": "$(debug-stop)"
+			},
+			{
+				"command": "hypex-agent.devservers.restart",
+				"title": "\uD83D\uDE80 Restart Dev Server",
+				"category": "Hypex Dev Servers",
+				"icon": "$(debug-restart)"
+			},
+			{
+				"command": "hypex-agent.devservers.stopAll",
+				"title": "\uD83D\uDE80 Stop All Dev Servers",
+				"category": "Hypex Dev Servers",
+				"icon": "$(stop-circle)"
+			},
+			{
+				"command": "hypex-agent.devservers.openInBrowser",
+				"title": "\uD83D\uDE80 Open in Browser",
+				"category": "Hypex Dev Servers",
+				"icon": "$(link-external)"
+			},
+			{
+				"command": "hypex-agent.devservers.viewLogs",
+				"title": "\uD83D\uDE80 View Logs",
+				"category": "Hypex Dev Servers",
+				"icon": "$(output)"
+			},
+			{
+				"command": "hypex-agent.graphical.detect",
+				"title": "\uD83D\uDE80 Detect Graphical / Game Projects",
+				"category": "Hypex Graphical",
+				"icon": "$(search)"
+			},
+			{
+				"command": "hypex-agent.graphical.launch",
+				"title": "\uD83D\uDE80 Launch Graphical / Game Project",
+				"category": "Hypex Graphical",
+				"icon": "$(play)"
+			},
+			{
+				"command": "hypex-agent.graphical.openInEditor",
+				"title": "\uD83D\uDE80 Open in Native Editor (Unity / Unreal / Godot)",
+				"category": "Hypex Graphical",
+				"icon": "$(edit)"
+			},
+			{
+				"command": "hypex-agent.remote.connectSSH",
+				"title": "\uD83C\uDF10 Connect to SSH Host...",
+				"category": "Hypex Remote",
+				"icon": "$(remote)"
+			},
+			{
+				"command": "hypex-agent.remote.listHosts",
+				"title": "\uD83C\uDF10 List SSH Hosts (from ~/.ssh/config)",
+				"category": "Hypex Remote",
+				"icon": "$(list-unordered)"
+			},
+			{
+				"command": "hypex-agent.remote.addHost",
+				"title": "\uD83C\uDF10 Add SSH Host to ~/.ssh/config",
+				"category": "Hypex Remote",
+				"icon": "$(add)"
+			},
+			{
+				"command": "hypex-agent.skills.list",
+				"title": "\uD83E\uDDE0 List Skills",
+				"category": "Hypex Skills",
+				"icon": "$(list-unordered)"
+			},
+			{
+				"command": "hypex-agent.skills.create",
+				"title": "\uD83E\uDDE0 Create Skill",
+				"category": "Hypex Skills",
+				"icon": "$(add)"
+			},
+			{
+				"command": "hypex-agent.skills.reload",
+				"title": "\uD83E\uDDE0 Reload Skills",
+				"category": "Hypex Skills",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "hypex-agent.skills.delete",
+				"title": "\uD83E\uDDE0 Delete Skill",
+				"category": "Hypex Skills",
+				"icon": "$(trash)"
+			},
+			{
+				"command": "hypex-agent.help.browseCommands",
+				"title": "\u2699 Browse All Hypex Commands",
+				"category": "Hypex",
+				"icon": "$(search)"
+			},
+			{
+				"command": "hypex-agent.profile.select",
+				"title": "Select Agent Profile",
+				"category": "Hypex Agent",
+				"icon": "$(person)"
+			},
+			{
+				"command": "hypex-agent.profile.toggleAuto",
+				"title": "Toggle Agent Profile Auto Mode",
+				"category": "Hypex Agent",
+				"icon": "$(sync)"
+			}
+		],
+		"menus": {
+			"menuBar/hypex": [
+				{
+					"command": "hypex-agent.quickstart",
+					"group": "0_start@1"
+				},
+				{
+					"command": "hypex-agent.settings.open",
+					"group": "0_start@2"
+				},
+				{
+					"command": "hypex-agent.docs.open",
+					"group": "0_start@3"
+				},
+				{
+					"command": "hypex-agent.featured.open",
+					"group": "0_start@4"
+				},
+				{
+					"command": "hypex-agent.focus",
+					"group": "1_agent@1"
+				},
+				{
+					"command": "hypex-agent.toggleGhost",
+					"group": "1_agent@2"
+				},
+				{
+					"command": "hypex-agent.autoFix",
+					"group": "1_agent@3"
+				},
+				{
+					"command": "hypex-agent.spec.new",
+					"group": "1_agent@4"
+				},
+				{
+					"command": "hypex-agent.spec.open",
+					"group": "1_agent@5"
+				},
+				{
+					"command": "hypex-agent.checkpoint.rewindLast",
+					"group": "2_checkpoints@1"
+				},
+				{
+					"command": "hypex-agent.checkpoint.openTimeline",
+					"group": "2_checkpoints@2"
+				},
+				{
+					"command": "hypex-agent.setApiKey",
+					"group": "3_config@1"
+				},
+				{
+					"command": "hypex-agent.selectProvider",
+					"group": "3_config@2"
+				},
+				{
+					"command": "hypex-agent.importClaudeCode",
+					"group": "3_config@3"
+				},
+				{
+					"command": "hypex-agent.steering.create",
+					"group": "5_context@1"
+				},
+				{
+					"command": "hypex-agent.memory.view",
+					"group": "5_context@2"
+				},
+				{
+					"command": "hypex-agent.memory.clear",
+					"group": "5_context@3"
+				},
+				{
+					"command": "hypex-agent.git.commitMessage",
+					"group": "4_git@1"
+				},
+				{
+					"command": "hypex-agent.git.prDescription",
+					"group": "4_git@2"
+				},
+				{
+					"command": "hypex-agent.git.branchName",
+					"group": "4_git@3"
+				},
+				{
+					"command": "hypex-agent.git.explainDiff",
+					"group": "4_git@4"
+				},
+				{
+					"command": "hypex-agent.remote.connectSSH",
+					"group": "6_remote@1"
+				},
+				{
+					"command": "hypex-agent.remote.listHosts",
+					"group": "6_remote@2"
+				},
+				{
+					"command": "hypex-agent.remote.addHost",
+					"group": "6_remote@3"
+				}
+			],
+			"editor/title/context": [
+				{
+					"command": "hypex-agent.generateTests",
+					"group": "hypex@1"
+				}
+			],
+			"explorer/context": [
+				{
+					"command": "hypex-agent.generateTests",
+					"group": "hypex@1",
+					"when": "!explorerResourceIsFolder"
+				},
+				{
+					"command": "hypex-agent.pins.addFile",
+					"group": "hypex@2",
+					"when": "!explorerResourceIsFolder"
+				}
+			],
+			"editor/context": [
+				{
+					"command": "hypex-agent.pins.add",
+					"group": "hypex@1",
+					"when": "editorTextFocus"
+				}
+			],
+			"scm/title": [
+				{
+					"command": "hypex-agent.git.commitMessage",
+					"when": "scmProvider == git",
+					"group": "navigation@1"
+				},
+				{
+					"command": "hypex-agent.git.prDescription",
+					"when": "scmProvider == git",
+					"group": "1_hypex@1"
+				},
+				{
+					"command": "hypex-agent.git.branchName",
+					"when": "scmProvider == git",
+					"group": "1_hypex@2"
+				},
+				{
+					"command": "hypex-agent.git.explainDiff",
+					"when": "scmProvider == git",
+					"group": "1_hypex@3"
+				}
+			],
+			"view/title": [
+				{
+					"command": "hypex-agent.mcp.marketplace",
+					"when": "view == hypex-agent.mcp",
+					"group": "navigation@0"
+				},
+				{
+					"command": "hypex-agent.mcp.reload",
+					"when": "view == hypex-agent.mcp",
+					"group": "navigation@1"
+				},
+				{
+					"command": "hypex-agent.mcp.editConfig",
+					"when": "view == hypex-agent.mcp",
+					"group": "navigation@2"
+				},
+				{
+					"command": "hypex-agent.mcp.showLogs",
+					"when": "view == hypex-agent.mcp",
+					"group": "navigation@3"
+				},
+				{
+					"command": "hypex-agent.pins.list",
+					"when": "view == hypex-agent.chat",
+					"group": "navigation@5"
+				},
+				{
+					"command": "hypex-agent.devservers.refresh",
+					"when": "view == hypex-agent.devservers",
+					"group": "navigation@1"
+				},
+				{
+					"command": "hypex-agent.devservers.stopAll",
+					"when": "view == hypex-agent.devservers",
+					"group": "navigation@2"
+				},
+				{
+					"command": "hypex-agent.graphical.launch",
+					"when": "view == hypex-agent.devservers",
+					"group": "navigation@3"
+				},
+				{
+					"command": "hypex-agent.skills.create",
+					"when": "view == hypex-agent.skills",
+					"group": "navigation@1"
+				},
+				{
+					"command": "hypex-agent.skills.reload",
+					"when": "view == hypex-agent.skills",
+					"group": "navigation@2"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "hypex-agent.devservers.start",
+					"when": "view == hypex-agent.devservers && viewItem =~ /^devserver:(stopped|error)/",
+					"group": "inline@1"
+				},
+				{
+					"command": "hypex-agent.devservers.stop",
+					"when": "view == hypex-agent.devservers && viewItem =~ /^devserver:(running|starting)/",
+					"group": "inline@1"
+				},
+				{
+					"command": "hypex-agent.devservers.restart",
+					"when": "view == hypex-agent.devservers && viewItem =~ /^devserver:(running|starting)/",
+					"group": "inline@2"
+				},
+				{
+					"command": "hypex-agent.devservers.openInBrowser",
+					"when": "view == hypex-agent.devservers && viewItem =~ /:port$/",
+					"group": "inline@3"
+				},
+				{
+					"command": "hypex-agent.devservers.start",
+					"when": "view == hypex-agent.devservers && viewItem =~ /^devserver:/",
+					"group": "1_lifecycle@1"
+				},
+				{
+					"command": "hypex-agent.devservers.stop",
+					"when": "view == hypex-agent.devservers && viewItem =~ /^devserver:/",
+					"group": "1_lifecycle@2"
+				},
+				{
+					"command": "hypex-agent.devservers.restart",
+					"when": "view == hypex-agent.devservers && viewItem =~ /^devserver:/",
+					"group": "1_lifecycle@3"
+				},
+				{
+					"command": "hypex-agent.devservers.openInBrowser",
+					"when": "view == hypex-agent.devservers && viewItem =~ /:port$/",
+					"group": "2_browse@1"
+				},
+				{
+					"command": "hypex-agent.devservers.viewLogs",
+					"when": "view == hypex-agent.devservers && viewItem =~ /^devserver:/",
+					"group": "2_browse@2"
+				},
+				{
+					"command": "hypex-agent.graphical.openInEditor",
+					"when": "view == hypex-agent.devservers && viewItem =~ /:graphical:(unity|unreal|godot)/",
+					"group": "2_browse@3"
+				},
+				{
+					"command": "hypex-agent.skills.delete",
+					"when": "view == hypex-agent.skills && viewItem =~ /^skill:/",
+					"group": "1_modify@1"
+				}
+			]
+		},
+		"keybindings": [
+			{
+				"command": "hypex-agent.desktop.panicStop",
+				"key": "ctrl+shift+escape",
+				"mac": "cmd+shift+escape"
+			},
+			{
+				"command": "hypex-agent.focus",
+				"key": "ctrl+shift+l",
+				"mac": "cmd+shift+l"
+			},
+			{
+				"command": "hypex-agent.inlineEdit",
+				"key": "ctrl+i",
+				"mac": "cmd+i",
+				"when": "editorTextFocus && editorHasSelection"
+			},
+			{
+				"command": "hypex-agent.toggleGhost",
+				"key": "ctrl+alt+g",
+				"mac": "cmd+alt+g"
+			},
+			{
+				"command": "hypex-agent.autoFix",
+				"key": "ctrl+alt+f",
+				"mac": "cmd+alt+f",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "hypex-agent.checkpoint.rewindLast",
+				"key": "ctrl+alt+z",
+				"mac": "cmd+alt+z"
+			},
+			{
+				"command": "hypex-agent.terminal.explainLast",
+				"key": "ctrl+alt+t",
+				"mac": "cmd+alt+t"
+			},
+			{
+				"command": "hypex-agent.git.commitMessage",
+				"key": "ctrl+alt+m",
+				"mac": "cmd+alt+m"
+			},
+			{
+				"command": "hypex-agent.generateTests",
+				"key": "ctrl+alt+shift+t",
+				"mac": "cmd+alt+shift+t"
+			},
+			{
+				"command": "hypex-agent.session.new",
+				"key": "ctrl+alt+n",
+				"mac": "cmd+alt+n"
+			},
+			{
+				"command": "hypex-agent.pins.add",
+				"key": "ctrl+alt+p",
+				"mac": "cmd+alt+p"
+			},
+			{
+				"command": "hypex-agent.preview.toggle",
+				"key": "ctrl+alt+v",
+				"mac": "cmd+alt+v"
+			},
+			{
+				"command": "hypex-agent.screenshot.activeFile",
+				"key": "ctrl+alt+shift+s",
+				"mac": "cmd+alt+shift+s",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "hypex-agent.shortcuts.show",
+				"key": "ctrl+alt+/",
+				"mac": "cmd+alt+/"
+			},
+			{
+				"command": "hypex-agent.shortcuts.show",
+				"key": "ctrl+shift+/",
+				"mac": "cmd+shift+/"
+			},
+			{
+				"command": "hypex-agent.profile.select",
+				"key": "ctrl+alt+b",
+				"mac": "cmd+alt+b"
+			}
+		],
+		"configurationDefaults": {
+			"workbench.startupEditor": "welcomePage",
+			"workbench.welcomePage.walkthroughs.openOnInstall": true,
+			"workbench.activityBar.location": "default",
+			"workbench.panel.defaultLocation": "bottom"
+		},
+		"configuration": {
+			"title": "Hypex Agent",
+			"properties": {
+				"hypex.provider": {
+					"type": "string",
+					"enum": [
+						"anthropic",
+						"openai",
+						"openrouter",
+						"xai",
+						"ollama",
+						"claude-cli",
+						"hypex-managed"
+					],
+					"default": "anthropic",
+					"description": "Which LLM provider to use. 'hypex-managed' routes calls through the Hypex worker with no API key needed (requires sign-in; subject to daily quota by plan)."
+				},
+				"hypex.model": {
+					"type": "string",
+					"default": "claude-sonnet-4-6",
+					"description": "Model ID. Cloud examples: claude-opus-4-7, claude-sonnet-4-6, gpt-5, grok-4-fast-reasoning, qwen/qwen3-coder, deepseek/deepseek-chat-v3.1. Local Ollama examples (small and strong): qwen3-coder:7b, qwen3:4b, phi4-mini:latest, phi4:latest, gemma3:4b, gemma2:9b, llama3.3:latest, granite-code:8b, deepseek-coder-v2:16b, smollm2:1.7b (ultra-light, ~1GB RAM). For the claude-cli provider this value is ignored — the model is picked by Claude Code itself based on your subscription."
+				},
+				"hypex.claudeCli.binaryPath": {
+					"type": "string",
+					"default": "claude",
+					"description": "Path to the claude CLI binary. Default: resolved from PATH."
+				},
+				"hypex.claudeCli.extraArgs": {
+					"type": "array",
+					"items": { "type": "string" },
+					"default": [],
+					"description": "Extra arguments passed to the claude CLI (e.g. [\"--permission-mode\", \"auto\"])."
+				},
+				"hypex.openrouterBaseUrl": {
+					"type": "string",
+					"default": "https://openrouter.ai/api/v1",
+					"description": "OpenRouter base URL (for OpenRouter provider)."
+				},
+				"hypex.xaiBaseUrl": {
+					"type": "string",
+					"default": "https://api.x.ai/v1",
+					"description": "xAI API base URL (Grok models)."
+				},
+				"hypex.ollamaBaseUrl": {
+					"type": "string",
+					"default": "http://localhost:11434/v1",
+					"description": "Ollama OpenAI-compatible base URL. Accepts either the root (http://localhost:11434) or the /v1 suffix."
+				},
+				"hypex.ollama.quickPickModels": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [
+						"deepseek-v3:671b",
+						"deepseek-r1:70b",
+						"deepseek-r1:32b",
+						"llama3.3:70b",
+						"qwen2.5:72b",
+						"qwen3-coder:30b",
+						"qwen3-coder:14b",
+						"qwen3-coder:7b",
+						"qwen2.5-coder:32b",
+						"qwen2.5-coder:14b",
+						"qwen2.5-coder:7b",
+						"qwen2.5-coder:3b",
+						"qwen2.5-coder:1.5b",
+						"deepseek-coder-v2:16b",
+						"deepseek-coder:6.7b",
+						"gemma3:27b",
+						"gemma3:12b",
+						"gemma3:4b",
+						"gemma3n:4b",
+						"codegemma:7b",
+						"codegemma:2b",
+						"phi4-reasoning:14b",
+						"phi4:latest",
+						"phi4-mini:latest"
+					],
+					"description": "Recommended local models shown in the Hypex: Select Local Ollama Model command. Ordered from newest (Gemma 5, Apr 2026) to lightest (SmolLM2). Gemma 3n variants are the edge-optimized line built for sub-4 GB RAM / mobile."
+				},
+				"hypex.maxTokens": {
+					"type": "number",
+					"default": 8192,
+					"description": "Maximum tokens per agent response."
+				},
+				"hypex.autoApproveTools": {
+					"type": "array",
+					"default": [
+						"read_file",
+						"search_codebase",
+						"list_directory",
+						"web_search",
+						"web_fetch",
+						"read_sqlite"
+					],
+					"description": "Tools that execute without asking for approval. Defaults are all read-only tools. write_file, edit_file, run_command and update_memory always prompt."
+				},
+				"hypex.telemetryEnabled": {
+					"type": "boolean",
+					"default": false,
+					"description": "Send anonymous usage telemetry (model choice, latency, error counts). No content is ever sent."
+				},
+				"hypex.diagrams.autoRender": {
+					"type": "boolean",
+					"default": true,
+					"description": "Render Mermaid and Graphviz code blocks inline in the agent chat. Loads the renderer libraries from jsDelivr on first use."
+				},
+				"hypex.ghost.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show inline AI completions as you type."
+				},
+				"hypex.ghost.provider": {
+					"type": "string",
+					"enum": [
+						"anthropic",
+						"openai",
+						"openrouter",
+						"xai",
+						"ollama",
+						"same-as-main"
+					],
+					"default": "same-as-main",
+					"description": "Provider for ghost completions. Use Haiku/small model for speed."
+				},
+				"hypex.ghost.model": {
+					"type": "string",
+					"default": "claude-haiku-4-5",
+					"description": "Small/fast model for inline completions."
+				},
+				"hypex.ghost.debounceMs": {
+					"type": "number",
+					"default": 500,
+					"description": "Milliseconds to wait after last keystroke before requesting completion. Higher = better battery life on laptops, lower = more reactive inline suggestions."
+				},
+				"hypex.battery.save": {
+					"type": "boolean",
+					"default": false,
+					"description": "Battery-saver mode: disables inline ghost completions, raises all LLM debounce timers by 3x, and skips background scans. Turn on when running on battery."
+				},
+				"hypex.ghost.minCharsBeforeTrigger": {
+					"type": "number",
+					"default": 3,
+					"description": "Minimum chars of current line before triggering."
+				},
+				"hypex.autoFix.maxFileLines": {
+					"type": "number",
+					"default": 2000,
+					"description": "Maximum file length (in lines) that Auto-fix Scan will analyze in one pass."
+				},
+				"hypex.autoFix.confidenceFilter": {
+					"type": "string",
+					"enum": [
+						"all",
+						"high-only"
+					],
+					"default": "all",
+					"description": "Which confidence levels to show in the Auto-fix review."
+				},
+				"hypex.checkpoints.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable shadow-git checkpoints of the workspace."
+				},
+				"hypex.checkpoints.autoCreate": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically create a checkpoint before each agent file-modifying action."
+				},
+				"hypex.checkpoints.maxCount": {
+					"type": "number",
+					"default": 50,
+					"description": "Max checkpoints to keep (oldest are pruned)."
+				},
+				"hypex.perf.warnSlowOperations": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show warning if a Hypex operation takes > 2s."
+				},
+				"hypex.perf.maxConcurrentLLMCalls": {
+					"type": "number",
+					"default": 3,
+					"description": "Max parallel LLM requests to avoid rate limits."
+				},
+				"hypex.terminal.autoExplainOnFail": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show 'Ask Hypex to fix?' notification when terminal commands fail."
+				},
+				"hypex.terminal.autoFixDangerousCommands": {
+					"type": "boolean",
+					"default": false,
+					"description": "Auto-approve fix execution for commands like rm -rf, git reset --hard. Off by default for safety."
+				},
+				"hypex.hover.enabled": {
+					"type": "boolean",
+					"default": false,
+					"description": "Show AI-powered explanations when hovering code with modifier held."
+				},
+				"hypex.hover.modifier": {
+					"type": "string",
+					"enum": ["none", "ctrl", "alt", "shift"],
+					"default": "ctrl",
+					"description": "Modifier to hold for hover explain."
+				},
+				"hypex.hover.model": {
+					"type": "string",
+					"default": "claude-haiku-4-5",
+					"description": "Small/fast model for hover explanations (keep it cheap)."
+				},
+				"hypex.git.commitStyle": {
+					"type": "string",
+					"enum": ["conventional", "gitmoji", "plain"],
+					"default": "conventional",
+					"description": "Style for AI-generated commit messages."
+				},
+				"hypex.git.commitLanguage": {
+					"type": "string",
+					"default": "english",
+					"description": "Language for generated commit messages and PR descriptions (english, french, etc.)."
+				},
+				"hypex.mcp.autoStart": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically connect to configured MCP servers on activation."
+				},
+				"hypex.mcp.configPath": {
+					"type": "string",
+					"default": ".hypex/mcp.json",
+					"description": "Workspace-relative path to the MCP servers configuration file."
+				},
+				"hypex.mcp.enabledTransports": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": ["stdio", "http", "sse"]
+					},
+					"default": ["stdio", "http", "sse"],
+					"description": "Allowed MCP transports. Servers using a disabled transport are skipped at reload time."
+				},
+				"hypex.costs.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Track estimated token spend per call, per day, and per model. Estimates use published provider list prices."
+				},
+				"hypex.costs.warnAbove": {
+					"type": "number",
+					"default": 1.0,
+					"description": "Warn if a single turn might cost more than $X (USD). Set to 0 to disable."
+				},
+				"hypex.costs.dailyBudget": {
+					"type": "number",
+					"default": 10,
+					"description": "Soft daily budget in USD. A warning appears when 80% is reached; status bar turns warning color at 100%."
+				},
+				"hypex.specs.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable Spec-Driven workflow (requirements \u2192 design \u2192 tasks)."
+				},
+				"hypex.specs.directory": {
+					"type": "string",
+					"default": ".hypex/specs",
+					"description": "Workspace-relative folder where spec files are stored."
+				},
+				"hypex.hooks.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable agent hooks from .hypex/hooks/"
+				},
+				"hypex.hooks.requireApproval": {
+					"type": "boolean",
+					"default": true,
+					"description": "Require user approval before executing any hook tool call."
+				},
+				"hypex.pins.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Inject pinned files/symbols into the agent's system prompt on every turn."
+				},
+				"hypex.pins.maxCount": {
+					"type": "number",
+					"default": 10,
+					"description": "Maximum number of pinned items per workspace."
+				},
+				"hypex.preview.autoRefresh": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically refresh the Live Preview panel when the tracked file changes."
+				},
+				"hypex.preview.debounceMs": {
+					"type": "number",
+					"default": 300,
+					"description": "Debounce delay (ms) before refreshing the Live Preview after edits."
+				},
+				"hypex.devservers.autoScan": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically scan the workspace for dev servers (package.json scripts, Cargo.toml, manage.py, etc.) on startup."
+				},
+				"hypex.devservers.portScanTimeoutMs": {
+					"type": "number",
+					"default": 15000,
+					"description": "How long to watch a newly-started dev server's stdout for a detectable port before giving up."
+				},
+				"hypex.graphical.autoDetect": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically detect graphical / game projects (Unity, Unreal, Godot, pygame, Electron, Tauri, Love2D, p5.js) when scanning the workspace."
+				},
+				"hypex.graphical.unityPath": {
+					"type": "string",
+					"default": "",
+					"description": "Absolute path to Unity.exe. If empty, Hypex tries C:\\Program Files\\Unity\\Hub\\Editor\\<version>\\Editor\\Unity.exe using the version from ProjectSettings/ProjectVersion.txt."
+				},
+				"hypex.graphical.unrealPath": {
+					"type": "string",
+					"default": "",
+					"description": "Root install path of Unreal Engine (e.g. C:\\Program Files\\Epic Games\\UE_5.4). Hypex appends Engine\\Binaries\\Win64\\UnrealEditor.exe."
+				},
+				"hypex.graphical.godotPath": {
+					"type": "string",
+					"default": "godot",
+					"description": "Path to the Godot executable. Defaults to 'godot' (on PATH)."
+				},
+				"hypex.remote.autoDetectSshHosts": {
+					"type": "boolean",
+					"default": true,
+					"description": "Scan ~/.ssh/config for Host entries and surface them in the Hypex: List SSH Hosts QuickPick."
+				},
+				"hypex.remote.preferredExtension": {
+					"type": "string",
+					"enum": [
+						"open-remote-ssh",
+						"ms-vscode-remote.remote-ssh"
+					],
+					"default": "open-remote-ssh",
+					"description": "Which Remote-SSH extension Hypex should launch. Open VSX only ships jeanp413.open-remote-ssh; Microsoft's ms-vscode-remote.remote-ssh is proprietary and only available in MS VS Code."
+				},
+				"hypex.skills.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable Claude-style skills (.hypex/skills/<name>/SKILL.md) — relevant skills are auto-injected into the agent prompt based on the user message."
+				},
+				"hypex.skills.userDirectory": {
+					"type": "string",
+					"default": "~/.hypex/skills",
+					"description": "Folder where user-level skills live (shared across projects). Supports ~ expansion."
+				},
+				"hypex.skills.maxRelevantPerTurn": {
+					"type": "number",
+					"default": 3,
+					"description": "Maximum number of matched skills to inject into the agent system prompt per turn."
+				},
+				"hypex.agent.mode": {
+					"type": "string",
+					"enum": ["auto", "manual"],
+					"default": "manual",
+					"description": "Agent profile selection mode. 'auto' picks a profile per message by regex-matching the prompt against profile triggers. 'manual' uses the profile set in hypex.agent.profile."
+				},
+				"hypex.agent.fullAutoMode": {
+					"type": "boolean",
+					"default": false,
+					"description": "When true, every tool call is pre-approved automatically — no approval prompt, ever. Useful for long agent runs on local models or trusted workspaces. Overrides hypex.autoApproveTools: every tool is allowed, not just the listed ones. Toggle via the status bar badge or Command Palette 'Hypex: Toggle Full Auto Mode'."
+				},
+				"hypex.agent.planMode": {
+					"type": "boolean",
+					"default": false,
+					"description": "When true, the agent proposes a plan before executing. All mutating tools (write_file, edit_file, run_command, desktop_*, artifact_create) are hard-blocked until the user turns Plan Mode off. Read-only tools (read_file, search_codebase, web_fetch) stay available so the agent can inspect the codebase while planning. Toggle via the status bar (cycles Approve → Auto → Plan) or 'Hypex: Toggle Plan Mode'."
+				},
+				"hypex.desktop.enabled": {
+					"type": "boolean",
+					"default": false,
+					"description": "Enable Desktop Control tools (desktop_screenshot, desktop_click, desktop_type, desktop_key, desktop_scroll, desktop_move, desktop_wait). Off by default. Windows-only MVP. Panic-stop: Ctrl+Shift+Esc."
+				},
+				"hypex.agent.profile": {
+					"type": "string",
+					"enum": [
+						"default",
+						"permissive",
+						"architect",
+						"debugger",
+						"tester",
+						"refactor",
+						"explainer",
+						"security",
+						"reverse-eng",
+						"kernel",
+						"free-tier",
+						"local-unrestricted",
+						"gemma"
+					],
+					"default": "default",
+					"description": "Current agent profile (ignored when hypex.agent.mode is 'auto')."
+				},
+				"hypex.agent.ollamaDefaultProfile": {
+					"type": "string",
+					"enum": [
+						"default",
+						"permissive",
+						"architect",
+						"debugger",
+						"tester",
+						"refactor",
+						"explainer",
+						"security",
+						"reverse-eng",
+						"kernel",
+						"free-tier",
+						"local-unrestricted",
+						"gemma"
+					],
+					"default": "local-unrestricted",
+					"description": "Default profile applied when the Ollama provider is selected and no explicit profile has been chosen. 'local-unrestricted' is zero-refusal, tuned for local models where the user is the sole arbiter."
+				},
+				"hypex.hardwareDiag.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Run a one-time hardware probe on first launch to recommend a local Ollama model that fits your RAM / VRAM."
+				}
+			}
+		},
+		"walkthroughs": [
+			{
+				"id": "hypex.welcome",
+				"title": "Get Started with Hypex — Your IDE. Your model. Your rules.",
+				"description": "Pick a provider, try inline edit, scan your code, rewind any change. Fully local capable (Ollama) or BYOK cloud models.",
+				"steps": [
+					{
+						"id": "hypex.welcome.setKey",
+						"title": "Set your API key",
+						"description": "Hypex is BYOK. Pick a provider (Anthropic, OpenAI, OpenRouter, xAI Grok, or local Ollama) and paste your key. Keys live in your OS secret store — never on our servers.\n[Set Provider API Key](command:hypex-agent.selectProvider)",
+						"media": {
+							"markdown": "walkthroughs/01-set-key.md"
+						},
+						"completionEvents": [
+							"onCommand:hypex-agent.selectProvider",
+							"onCommand:hypex-agent.setApiKey"
+						]
+					},
+					{
+						"id": "hypex.welcome.inlineEdit",
+						"title": "Edit code inline",
+						"description": "Select some code, press **Ctrl+I** (Cmd+I on Mac) and describe the change. Hypex shows a diff before you accept it.\n[Trigger Inline Edit](command:hypex-agent.inlineEdit)",
+						"media": {
+							"markdown": "walkthroughs/02-inline-edit.md"
+						},
+						"completionEvents": [
+							"onCommand:hypex-agent.inlineEdit"
+						]
+					},
+					{
+						"id": "hypex.welcome.autoFix",
+						"title": "Scan your code for micro-bugs",
+						"description": "Press **Ctrl+Alt+F** in any file to run an auto-fix scan. Hypex pulls LSP diagnostics in as context and proposes small fixes.\n[Run Auto-fix Scan](command:hypex-agent.autoFix)",
+						"media": {
+							"markdown": "walkthroughs/03-autofix.md"
+						},
+						"completionEvents": [
+							"onCommand:hypex-agent.autoFix"
+						]
+					},
+					{
+						"id": "hypex.welcome.timeline",
+						"title": "Your timeline — rewind anything",
+						"description": "Every agent edit is snapshotted in a shadow git repo. Open the Timeline panel to preview or rewind any checkpoint.\n[Open Timeline](command:hypex-agent.checkpoint.openTimeline)",
+						"media": {
+							"markdown": "walkthroughs/04-timeline.md"
+						},
+						"completionEvents": [
+							"onCommand:hypex-agent.checkpoint.openTimeline",
+							"onCommand:hypex-agent.checkpoint.rewindLast"
+						]
+					}
+				]
+			}
+		]
+	},
+	"scripts": {
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"smoke": "node test/smoke.mjs"
+	},
+	"devDependencies": {
+		"@types/node": "^20.19.39",
+		"typescript": "^5.5.0"
+	}
+}

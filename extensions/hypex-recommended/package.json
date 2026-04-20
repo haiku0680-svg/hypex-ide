@@ -1,0 +1,25 @@
+{
+	"name": "hypex-recommended",
+	"displayName": "Hypex Recommended Extensions",
+	"description": "Curated list of extensions recommended for a great Hypex developer experience. All entries are available on Open VSX.",
+	"version": "0.0.1",
+	"publisher": "hypex",
+	"license": "MIT",
+	"private": true,
+	"engines": {
+		"vscode": "^1.95.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"extensionPack": [
+		"ms-python.python",
+		"rust-lang.rust-analyzer",
+		"esbenp.prettier-vscode",
+		"dbaeumer.vscode-eslint",
+		"vscodevim.vim",
+		"foxundermoon.shell-format",
+		"ms-azuretools.vscode-docker"
+	],
+	"contributes": {}
+}
